@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đánh Giá Chuyên Cần - Kiểm Tra Trắc Nghiệm</title>
+  <link rel="icon" type="image/svg+xml" href="assets/public/logo.svg">
+  <link rel="stylesheet" href="assets/styles/variables.css">
+  <link rel="stylesheet" href="assets/styles/main.css">
+  <link rel="stylesheet" href="assets/styles/quiz.css">
+  <link rel="stylesheet" href="assets/styles/responsive.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="app-header">
+      <div class="container header-inner">
+        <div class="brand" id="brand-home-btn" role="button" tabindex="0" title="Về trang chủ">
+          <img src="assets/public/logo.svg" alt="Logo Đánh Giá Chuyên Cần" class="brand-logo">
+          <div>
+            <h1 class="brand-title">Đánh Giá Chuyên Cần</h1>
+            <p class="brand-subtitle">Hệ thống kiểm tra trắc nghiệm &bull; Thang điểm 10</p>
+          </div>
+        </div>
+        <div class="header-meta">
+          <div id="header-student-pill" hidden>
+            <span class="pill-badge" id="header-student-info"></span>
+          </div>
+          <button type="button" id="btn-open-login" class="btn btn-primary btn-sm">
+            Đăng nhập
+          </button>
+          <button type="button" id="btn-logout" class="btn btn-outline btn-sm" hidden>
+            Đăng xuất
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="app-main container">
+      <!-- Global Error / CORS / Loading Alert -->
+      <div id="app-banner" class="banner" hidden role="alert"></div>
+
+      <!-- VIEW 1: HOME / STUDENT INFO & EXAM SELECTION -->
+      <section id="view-home" class="view">
+        <div class="home-layout">
+          <!-- Student Info & Settings Panel -->
+          <aside class="card student-card">
+            <div class="card-header">
+              <h2>Tài khoản</h2>
+              <p class="muted">Đăng nhập tài khoản Học sinh hoặc Giáo viên để sử dụng hệ thống.</p>
+            </div>
+
+            <div id="auth-guest-box" class="auth-guest-box">
+              <p class="small">Bạn chưa đăng nhập. Hãy đăng nhập để làm bài tập hoặc quản lý đề thi.</p>
+              <button type="button" id="btn-open-login-card" class="btn btn-primary btn-block">
+                Đăng nhập ngay
+              </button>
+            </div>
+
+            <div id="auth-user-box" class="auth-user-card" hidden>
+              <div class="auth-user-row">
+                <span class="badge badge-success" id="auth-user-role-badge">Học sinh</span>
+                <div class="auth-user-actions">
+                  <button type="button" id="btn-change-teacher-pin" class="btn btn-ghost btn-sm" hidden>
+                    Đổi mật khẩu
+                  </button>
+                  <button type="button" id="btn-switch-account" class="btn btn-ghost btn-sm">
+                    Đổi tài khoản
+                  </button>
+                </div>
+              </div>
+              <div class="auth-user-details">
+                <div><span class="muted small" id="auth-user-id-label">MSSV:</span> <strong id="auth-user-mssv"></strong></div>
+                <div><span class="muted small">Họ tên:</span> <strong id="auth-user-name"></strong></div>
+                <div id="auth-user-class-row"><span class="muted small">Lớp:</span> <strong id="auth-user-class"></strong></div>
+              </div>
+            </div>
+
+            <form id="student-form" class="student-form" novalidate>
+
+              <div class="form-group">
+                <label for="select-exam">Bài kiểm tra</label>
+                <select id="select-exam" name="selectedExam">
+                  <option value="">Đang tải danh sách đề...</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="select-duration">Thời gian làm bài</label>
+                <select id="select-duration" name="selectedDuration">
+                  <option value="default">Theo mặc định của đề</option>
+                  <option value="5">5 phút</option>
+                  <option value="10">10 phút</option>
+                  <option value="15">15 phút</option>
+                  <option value="20">20 phút</option>
+                  <option value="30">30 phút</option>
+                  <option value="45">45 phút</option>
+                  <option value="60">60 phút</option>
+                  <option value="custom">Tự nhập số phút...</option>
+                </select>
+                <div id="custom-duration-wrap" class="custom-duration-wrap" hidden>
+                  <input
+                    type="number"
+                    id="input-custom-duration"
+                    min="1"
+                    max="180"
+                    step="1"
+                    placeholder="Nhập số phút (1–180)"
+                  >
+                </div>
+                <span class="field-error" id="error-duration"></span>
+              </div>
+
+              <div class="divider"></div>
+
+              <div class="settings-box">
+                <h3>Tùy chọn làm bài</h3>
+                <label class="toggle-row">
+                  <input type="checkbox" id="opt-shuffle-questions" checked>
+                  <span>Trộn thứ tự câu hỏi</span>
+                </label>
+                <label class="toggle-row">
+                  <input type="checkbox" id="opt-shuffle-options" checked>
+                  <span>Trộn thứ tự đáp án</span>
+                </label>
+              </div>
+
+              <button type="submit" id="btn-start-quiz-form" class="btn btn-primary btn-block btn-lg">
+                Bắt đầu làm bài
+              </button>
+            </form>
+          </aside>
+
+          <!-- Exam List & History -->
+          <div class="home-content">
+            <section class="card">
+              <div class="section-head">
+                <div>
+                  <h2>Danh sách bài kiểm tra</h2>
+                  <p class="muted">Chọn đề thi phù hợp để bắt đầu làm bài (tính điểm theo thang 10).</p>
+                </div>
+                <div class="section-actions">
+                  <button type="button" id="btn-open-import-exam" class="btn btn-secondary btn-sm" hidden>
+                    + Nạp đề (Word, PDF...)
+                  </button>
+                  <button type="button" id="btn-reload-catalog" class="btn btn-ghost btn-sm">
+                    Tải lại đề
+                  </button>
+                </div>
+              </div>
+
+              <div id="exam-list" class="exam-grid">
+                <div class="loading-state">Đang tải danh sách bài kiểm tra...</div>
+              </div>
+            </section>
+
+            <section class="card history-card">
+              <div class="section-head">
+                <div>
+                  <h2>Lịch sử làm bài</h2>
+                  <p class="muted" id="history-subtitle">Đăng nhập để xem lịch sử làm bài của bạn.</p>
+                </div>
+                <div class="history-actions" id="history-actions" hidden>
+                  <label class="btn btn-outline btn-sm file-upload-btn" title="Nhập file kết quả JSON để xem lại">
+                    Nhập JSON
+                    <input type="file" id="input-import-result" accept=".json,application/json" hidden>
+                  </label>
+                  <button type="button" id="btn-export-history-excel" class="btn btn-secondary btn-sm">
+                    Xuất Excel (.xlsx)
+                  </button>
+                  <button type="button" id="btn-export-history-csv" class="btn btn-outline btn-sm">
+                    Xuất CSV
+                  </button>
+                  <button type="button" id="btn-clear-history" class="btn btn-ghost btn-sm text-danger">
+                    Xóa lịch sử
+                  </button>
+                </div>
+              </div>
+
+              <div id="history-list" class="history-list"></div>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: QUIZ TAKING -->
+      <section id="view-quiz" class="view" hidden>
+        <div class="quiz-topbar card">
+          <div class="quiz-topbar-info">
+            <span class="badge badge-primary" id="quiz-subject-badge">Môn học</span>
+            <h2 id="quiz-title" class="quiz-title">Tên bài kiểm tra</h2>
+          </div>
+
+          <div class="quiz-topbar-controls">
+            <div class="timer-box" id="timer-box" aria-live="polite">
+              <span class="timer-label">Còn lại</span>
+              <span class="timer-value" id="timer-display">00:00</span>
+            </div>
+            <button type="button" id="btn-toggle-nav-mobile" class="btn btn-outline btn-sm mobile-only">
+              Danh sách câu (<span id="mobile-nav-progress">0/0</span>)
+            </button>
+            <button type="button" id="btn-open-submit" class="btn btn-primary">
+              Nộp bài
+            </button>
+          </div>
+        </div>
+
+        <div class="quiz-layout">
+          <!-- Question Area -->
+          <div class="card question-panel">
+            <div class="question-meta">
+              <div class="question-counter">
+                Câu <strong id="q-current-num">1</strong> / <span id="q-total-num">10</span>
+                <span class="question-points" id="q-points-badge"></span>
+              </div>
+              <button type="button" id="btn-flag-question" class="btn btn-flag" aria-pressed="false">
+                <span class="flag-icon" aria-hidden="true">&#9873;</span>
+                <span id="btn-flag-text">Đánh dấu xem lại</span>
+              </button>
+            </div>
+
+            <div class="progress-track" aria-hidden="true">
+              <div class="progress-fill" id="quiz-progress-fill" style="width: 0%"></div>
+            </div>
+
+            <article class="question-body">
+              <p id="q-content" class="question-text"></p>
+              <div id="q-image-wrap" class="question-image-wrap" hidden>
+                <img id="q-image" src="" alt="Hình minh họa câu hỏi">
+              </div>
+              <div id="q-options" class="options-list" role="radiogroup" aria-labelledby="q-content"></div>
+            </article>
+
+            <div class="question-footer">
+              <button type="button" id="btn-prev-question" class="btn btn-outline">
+                &larr; Câu trước
+              </button>
+              <button type="button" id="btn-clear-choice" class="btn btn-ghost btn-sm">
+                Bỏ chọn câu này
+              </button>
+              <button type="button" id="btn-next-question" class="btn btn-primary">
+                Câu tiếp &rarr;
+              </button>
+            </div>
+          </div>
+
+          <!-- Question Navigator -->
+          <aside class="card navigator-panel" id="navigator-panel" aria-label="Bảng điều hướng câu hỏi">
+            <div class="navigator-header">
+              <div>
+                <h3>Bảng điều hướng</h3>
+                <p class="muted small" id="nav-summary-text">Đã làm 0/0 câu</p>
+              </div>
+              <button type="button" id="btn-close-nav-mobile" class="btn btn-ghost btn-sm mobile-only">
+                Đóng
+              </button>
+            </div>
+
+            <div id="question-nav-grid" class="nav-grid"></div>
+
+            <div class="nav-legend">
+              <div class="legend-item"><span class="dot dot-current"></span> Đang xem</div>
+              <div class="legend-item"><span class="dot dot-answered"></span> Đã làm</div>
+              <div class="legend-item"><span class="dot dot-flagged"></span> Xem lại</div>
+              <div class="legend-item"><span class="dot dot-unanswered"></span> Chưa làm</div>
+            </div>
+
+            <div class="navigator-tip muted small">
+              Phím tắt: <strong>&larr;</strong> / <strong>&rarr;</strong> để chuyển câu, <strong>1-4</strong> để chọn đáp án.
+            </div>
+          </aside>
+        </div>
+        <div id="nav-backdrop" class="nav-backdrop" hidden></div>
+      </section>
+
+      <!-- VIEW 3: RESULT & REVIEW -->
+      <section id="view-result" class="view" hidden>
+        <div class="card result-summary-card">
+          <div class="result-top">
+            <div>
+              <span class="badge" id="result-status-badge">Hoàn thành</span>
+              <h2 id="result-exam-title" class="result-title">Kết quả bài kiểm tra</h2>
+              <p class="muted" id="result-student-line"></p>
+            </div>
+            <div class="score-showcase" id="score-showcase">
+              <div class="score-number" id="result-score-10">0.00</div>
+              <div class="score-scale">Thang điểm 10</div>
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-box stat-correct">
+              <span class="stat-value" id="stat-correct">0</span>
+              <span class="stat-label">Câu đúng</span>
+            </div>
+            <div class="stat-box stat-wrong">
+              <span class="stat-value" id="stat-wrong">0</span>
+              <span class="stat-label">Câu sai</span>
+            </div>
+            <div class="stat-box stat-skipped">
+              <span class="stat-value" id="stat-skipped">0</span>
+              <span class="stat-label">Bỏ qua</span>
+            </div>
+            <div class="stat-box stat-time">
+              <span class="stat-value" id="stat-duration">00:00</span>
+              <span class="stat-label">Thời gian làm</span>
+            </div>
+          </div>
+
+          <div class="result-actions">
+            <button type="button" id="btn-export-result-excel" class="btn btn-secondary" hidden>
+              Tải kết quả Excel (.xlsx)
+            </button>
+            <button type="button" id="btn-export-result-csv" class="btn btn-outline" hidden>
+              Tải CSV (.csv)
+            </button>
+            <button type="button" id="btn-export-result-json" class="btn btn-outline" hidden>
+              Tải JSON (.json)
+            </button>
+            <button type="button" id="btn-retake-exam" class="btn btn-outline">
+              Làm lại đề này
+            </button>
+            <button type="button" id="btn-back-home" class="btn btn-primary">
+              Về danh sách đề
+            </button>
+          </div>
+        </div>
+
+        <div class="card review-card">
+          <div class="section-head">
+            <div>
+              <h3>Xem lại chi tiết &amp; Giải thích</h3>
+              <p class="muted">Đối chiếu lựa chọn của bạn với đáp án đúng.</p>
+            </div>
+            <div class="filter-tabs" id="review-filters" role="tablist">
+              <button type="button" class="filter-btn active" data-filter="all">Tất cả</button>
+              <button type="button" class="filter-btn" data-filter="wrong">Câu sai</button>
+              <button type="button" class="filter-btn" data-filter="correct">Câu đúng</button>
+              <button type="button" class="filter-btn" data-filter="skipped">Bỏ qua</button>
+            </div>
+          </div>
+
+          <div id="review-list" class="review-list"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Login Modal -->
+  <div id="login-modal" class="modal-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="login-modal-title">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <h3 id="login-modal-title">Đăng nhập</h3>
+          <p class="muted small" id="login-modal-subtitle">Chọn vai trò Học sinh hoặc Giáo viên để tiếp tục.</p>
+        </div>
+        <button type="button" id="btn-close-login-x" class="btn btn-ghost btn-sm" aria-label="Đóng">&times;</button>
+      </div>
+
+      <div class="role-tabs" id="login-role-tabs" role="tablist">
+        <button type="button" class="role-tab active" data-role="student">Học sinh</button>
+        <button type="button" class="role-tab" data-role="teacher">Giáo viên</button>
+      </div>
+
+      <form id="login-form" novalidate>
+        <div class="form-group">
+          <label for="login-student-id" id="login-id-label">
+            Mã số sinh viên (MSSV) <span class="required">*</span>
+          </label>
+          <input
+            type="text"
+            id="login-student-id"
+            placeholder="Ví dụ: 22110001"
+            maxlength="24"
+            autocomplete="off"
+            required
+          >
+          <span class="field-error" id="login-error-student-id"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="login-full-name">
+            Họ và tên <span class="required">*</span>
+          </label>
+          <input
+            type="text"
+            id="login-full-name"
+            placeholder="Ví dụ: Nguyễn Văn A"
+            maxlength="80"
+            autocomplete="name"
+            required
+          >
+          <span class="field-error" id="login-error-full-name"></span>
+        </div>
+
+        <div class="form-group" id="login-class-group">
+          <label for="login-class-name">Lớp / Nhóm (tùy chọn)</label>
+          <input
+            type="text"
+            id="login-class-name"
+            placeholder="Ví dụ: 22DTH1"
+            maxlength="32"
+            autocomplete="off"
+          >
+        </div>
+
+        <div class="form-group" id="login-teacher-password-group" hidden>
+          <label for="login-teacher-password">
+            Mật khẩu giáo viên <span class="required">*</span>
+          </label>
+          <input
+            type="password"
+            id="login-teacher-password"
+            placeholder="Nhập mật khẩu giáo viên"
+            autocomplete="current-password"
+          >
+          <span class="field-error" id="login-error-password"></span>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" id="btn-cancel-login" class="btn btn-outline">Hủy</button>
+          <button type="submit" id="btn-submit-login" class="btn btn-primary">Đăng nhập</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Change Teacher PIN Modal -->
+  <div id="change-pin-modal" class="modal-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="change-pin-title">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <h3 id="change-pin-title">Đổi mật khẩu giáo viên</h3>
+          <p class="muted small">Mật khẩu mới tối thiểu 4 ký tự.</p>
+        </div>
+        <button type="button" id="btn-close-pin-x" class="btn btn-ghost btn-sm" aria-label="Đóng">&times;</button>
+      </div>
+      <form id="change-pin-form" novalidate>
+        <div class="form-group">
+          <label for="input-new-teacher-pin">Mật khẩu mới <span class="required">*</span></label>
+          <input type="password" id="input-new-teacher-pin" placeholder="Nhập mật khẩu mới (>= 4 ký tự)" required>
+          <span class="field-error" id="error-new-teacher-pin"></span>
+        </div>
+        <div class="modal-actions">
+          <button type="button" id="btn-cancel-pin" class="btn btn-outline">Hủy</button>
+          <button type="submit" class="btn btn-primary">Lưu mật khẩu</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Confirm Submit Modal -->
+  <div id="confirm-modal" class="modal-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-box">
+      <h3 id="modal-title">Xác nhận nộp bài?</h3>
+      <p id="modal-message" class="muted"></p>
+      <div class="modal-actions">
+        <button type="button" id="btn-cancel-submit" class="btn btn-outline">Quay lại làm tiếp</button>
+        <button type="button" id="btn-confirm-submit" class="btn btn-primary">Nộp bài ngay</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Import Exam Modal (Word / PDF / TXT / JSON) -->
+  <div id="import-exam-modal" class="modal-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="import-modal-title">
+    <div class="modal-box modal-box-lg">
+      <div class="modal-head">
+        <div>
+          <h3 id="import-modal-title">Nạp đề kiểm tra từ file</h3>
+          <p class="muted small">Hỗ trợ Word (.docx), PDF (.pdf), văn bản (.txt) hoặc JSON (.json).</p>
+        </div>
+        <button type="button" id="btn-close-import-x" class="btn btn-ghost btn-sm" aria-label="Đóng">&times;</button>
+      </div>
+
+      <div class="import-source-grid">
+        <label class="import-dropzone" id="import-dropzone">
+          <input type="file" id="input-exam-file" accept=".docx,.pdf,.txt,.md,.json" hidden>
+          <span class="dropzone-title">Chọn file đề thi (.docx, .pdf, .txt, .json)</span>
+          <span class="dropzone-hint" id="import-file-name">Kéo thả file vào đây hoặc bấm để chọn từ máy</span>
+        </label>
+
+        <div class="import-paste-box">
+          <label for="input-exam-paste" class="small"><strong>Hoặc dán trực tiếp nội dung câu hỏi:</strong></label>
+          <textarea
+            id="input-exam-paste"
+            rows="4"
+            placeholder="Ví dụ:&#10;Câu 1: Nội dung câu hỏi?&#10;A. Đáp án 1&#10;*B. Đáp án đúng (thêm * hoặc chọn đáp án ở bước xem trước)"
+          ></textarea>
+          <div class="import-paste-actions">
+            <button type="button" id="btn-parse-pasted-text" class="btn btn-outline btn-sm">
+              Phân tích văn bản đã dán
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="import-exam-status" class="banner" hidden></div>
+
+      <div id="import-preview-section" class="import-preview-section" hidden>
+        <div class="import-meta-grid">
+          <div class="form-group">
+            <label for="import-title">Tên bài kiểm tra <span class="required">*</span></label>
+            <input type="text" id="import-title" placeholder="Ví dụ: Kiểm tra Tin học giữa kỳ">
+          </div>
+          <div class="form-group">
+            <label for="import-subject">Môn học</label>
+            <input type="text" id="import-subject" placeholder="Ví dụ: Tin học">
+          </div>
+          <div class="form-group">
+            <label for="import-duration">Thời gian (phút)</label>
+            <input type="number" id="import-duration" min="1" max="180" value="10">
+          </div>
+          <div class="form-group">
+            <label for="import-passing-score">Điểm đạt (/10)</label>
+            <input type="number" id="import-passing-score" min="0" max="10" step="0.5" value="5">
+          </div>
+        </div>
+
+        <div class="import-preview-bar">
+          <span id="import-preview-summary" class="small"></span>
+          <label class="toggle-row small">
+            <input type="checkbox" id="opt-auto-pick-answers" checked>
+            <span>Tự chọn đáp án mặc định cho câu chưa có đáp án</span>
+          </label>
+        </div>
+
+        <div id="import-preview-list" class="preview-q-list"></div>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" id="btn-close-import" class="btn btn-outline">Đóng</button>
+        <button type="button" id="btn-save-imported-exam" class="btn btn-outline" disabled>
+          Lưu vào danh sách đề
+        </button>
+        <button type="button" id="btn-save-and-start-exam" class="btn btn-primary" disabled>
+          Lưu &amp; Làm bài ngay
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script defer src="assets/scripts/fallbackExams.js"></script>
+  <script defer src="assets/scripts/storage.js"></script>
+  <script defer src="assets/scripts/examLoader.js"></script>
+  <script defer src="assets/scripts/documentParser.js"></script>
+  <script defer src="assets/scripts/shuffle.js"></script>
+  <script defer src="assets/scripts/timer.js"></script>
+  <script defer src="assets/scripts/grader.js"></script>
+  <script defer src="assets/scripts/exporter.js"></script>
+  <script defer src="assets/scripts/ui.js"></script>
+  <script defer src="assets/scripts/app.js"></script>
+</body>
+</html>

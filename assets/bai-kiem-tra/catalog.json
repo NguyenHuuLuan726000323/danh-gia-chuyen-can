@@ -1,0 +1,35 @@
+{
+  "version": "1.0",
+  "exams": [
+    {
+      "id": "tin-hoc-chuyen-can",
+      "title": "Bài kiểm tra trắc nghiệm Tin học",
+      "subject": "Tin học",
+      "description": "Bài kiểm tra gồm 10 câu hỏi trắc nghiệm về vai trò của máy tính, thông tin trên web, tổ chức cây thư mục và soạn thảo văn bản Word. Thang điểm 10.",
+      "durationMinutes": 10,
+      "questionCount": 10,
+      "passingScore": 5,
+      "filePath": "assets/bai-kiem-tra/tin-hoc-chuyen-can.json"
+    },
+    {
+      "id": "demo-html-css-js",
+      "title": "Kiểm tra chuyên cần 01: Nền tảng HTML, CSS & JS",
+      "subject": "Thiết kế Web",
+      "description": "Bài kiểm tra trắc nghiệm đánh giá chuyên cần gồm 10 câu hỏi về HTML5, CSS Box Model, Flexbox và JavaScript cơ bản. Thang điểm 10.",
+      "durationMinutes": 10,
+      "questionCount": 10,
+      "passingScore": 5,
+      "filePath": "assets/demo.json"
+    },
+    {
+      "id": "chuyen-can-js-dom-02",
+      "title": "Kiểm tra chuyên cần 02: JavaScript, DOM & Bất đồng bộ",
+      "subject": "Lập trình Web",
+      "description": "Đánh giá kiến thức thao tác DOM, sự kiện, mảng và bất đồng bộ với Fetch API trong JavaScript. Thang điểm 10.",
+      "durationMinutes": 8,
+      "questionCount": 8,
+      "passingScore": 5,
+      "filePath": "assets/bai-kiem-tra/de-chuyen-can-02.json"
+    }
+  ]
+}

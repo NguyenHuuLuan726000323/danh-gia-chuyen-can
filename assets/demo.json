@@ -1,0 +1,165 @@
+{
+  "id": "demo-html-css-js",
+  "title": "Kiểm tra chuyên cần 01: Nền tảng HTML, CSS & JS",
+  "subject": "Thiết kế Web",
+  "description": "Bài kiểm tra trắc nghiệm đánh giá chuyên cần gồm 10 câu hỏi về HTML5, CSS Box Model, Flexbox và JavaScript cơ bản. Thang điểm 10.",
+  "durationMinutes": 10,
+  "passingScore": 5,
+  "settings": {
+    "allowShuffleQuestions": true,
+    "allowShuffleOptions": true,
+    "warningThresholdSeconds": 60
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "content": "Thẻ HTML nào dùng để khai báo tiêu đề chính quan trọng nhất trên trang web theo chuẩn ngữ nghĩa (Semantic HTML)?",
+      "image": null,
+      "points": 1,
+      "options": [
+        { "id": "a", "text": "<header>" },
+        { "id": "b", "text": "<h1>" },
+        { "id": "c", "text": "<title>" },
+        { "id": "d", "text": "<strong>" }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Thẻ <h1> đại diện cho tiêu đề cấp cao nhất trong nội dung trang, còn <title> chỉ hiển thị trên tab trình duyệt."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "content": "Thuộc tính CSS nào quy định màu chữ (foreground color) của phần tử?",
+      "image": null,
+      "points": 1,
+      "options": [
+        { "id": "a", "text": "font-color" },
+        { "id": "b", "text": "text-color" },
+        { "id": "c", "text": "color" },
+        { "id": "d", "text": "background-color" }
+      ],
+      "correctOptionId": "c",
+      "explanation": "CSS sử dụng thuộc tính `color` để thiết lập màu cho chữ; không tồn tại `font-color` hay `text-color`."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "content": "Quan sát sơ đồ CSS Box Model dưới đây. Lớp nằm ngay bên trong `border` và bao quanh `content` là gì?",
+      "image": "assets/public/box-model.svg",
+      "points": 1,
+      "options": [
+        { "id": "a", "text": "margin" },
+        { "id": "b", "text": "padding" },
+        { "id": "c", "text": "outline" },
+        { "id": "d", "text": "gap" }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Thứ tự từ trong ra ngoài của CSS Box Model là: content -> padding -> border -> margin."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "content": "Khi đặt `box-sizing: border-box;` cho phần tử có `width: 200px`, `padding: 20px` và `border: 5px solid`, tổng chiều rộng hiển thị thực tế của hộp là bao nhiêu?",
+      "image": null,
+      "points": 1,
+      "options": [
+        { "id": "a", "text": "200px" },
+        { "id": "b", "text": "225px" },
+        { "id": "c", "text": "240px" },
+        { "id": "d", "text": "250px" }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Với `box-sizing: border-box`, giá trị `width` đã bao gồm cả `content`, `padding` và `border`, nên tổng chiều rộng vẫn là 200px."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "content": "Trong CSS Flexbox, thuộc tính nào căn chỉnh các phần tử con dọc theo trục chính (main axis)?",
+      "image": null,
+      "points": 1,
+      "options": [
+        { "id": "a", "text": "align-items" },
+        { "id": "b", "text": "justify-content" },
+        { "id": "c", "text": "flex-wrap" },
+        { "id": "d", "text": "place-self" }
+      ],
+      "correctOptionId": "b",
+      "explanation": "`justify-content` căn chỉnh theo trục chính (main axis), còn `align-items` căn chỉnh theo trục phụ (cross axis)."
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "content": "Trong JavaScript, từ khóa nào dùng để khai báo biến không thể gán lại giá trị tham chiếu (re-assign)?",
+      "image": null,
+      "points": 1,
+      "options": [
+        { "id": "a", "text": "var" },
+        { "id": "b", "text": "let" },
+        { "id": "c", "text": "const" },
+        { "id": "d", "text": "static" }
+      ],
+      "correctOptionId": "c",
+      "explanation": "`const` khai báo hằng tham chiếu (không thể gán lại bằng `=`), trong khi `let` và `var` cho phép gán lại."
+    },
+    {
+      "id": "q7",
+      "type": "single",
+      "content": "Phương thức DOM nào trả về phần tử đầu tiên khớp với bộ chọn CSS truyền vào?",
+      "image": null,
+      "points": 1,
+      "options": [
+        { "id": "a", "text": "document.querySelector()" },
+        { "id": "b", "text": "document.querySelectorAll()" },
+        { "id": "c", "text": "document.getElementsByClassName()" },
+        { "id": "d", "text": "document.getElementsByTagName()" }
+      ],
+      "correctOptionId": "a",
+      "explanation": "`document.querySelector()` trả về phần tử đầu tiên khớp với CSS selector (hoặc `null` nếu không tìm thấy)."
+    },
+    {
+      "id": "q8",
+      "type": "single",
+      "content": "Để lưu một đối tượng JavaScript vào `localStorage`, cần chuyển đổi đối tượng đó bằng hàm nào?",
+      "image": null,
+      "points": 1,
+      "options": [
+        { "id": "a", "text": "JSON.parse()" },
+        { "id": "b", "text": "JSON.stringify()" },
+        { "id": "c", "text": "Object.toString()" },
+        { "id": "d", "text": "Array.from()" }
+      ],
+      "correctOptionId": "b",
+      "explanation": "`localStorage` chỉ lưu trữ chuỗi (string), nên cần `JSON.stringify()` khi lưu và `JSON.parse()` khi đọc lại."
+    },
+    {
+      "id": "q9",
+      "type": "single",
+      "content": "Phép so sánh nào trong JavaScript kiểm tra bằng nhau nghiêm ngặt cả giá trị lẫn kiểu dữ liệu?",
+      "image": null,
+      "points": 1,
+      "options": [
+        { "id": "a", "text": "==" },
+        { "id": "b", "text": "=" },
+        { "id": "c", "text": "===" },
+        { "id": "d", "text": "!=" }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Toán tử `===` (strict equality) không thực hiện ép kiểu tự động mà so sánh cả giá trị và kiểu dữ liệu."
+    },
+    {
+      "id": "q10",
+      "type": "single",
+      "content": "Thuộc tính `alt` trong thẻ `<img>` có tác dụng chính là gì?",
+      "image": null,
+      "points": 1,
+      "options": [
+        { "id": "a", "text": "Tự động nén dung lượng ảnh" },
+        { "id": "b", "text": "Cung cấp văn bản thay thế khi ảnh lỗi và hỗ trợ trình đọc màn hình" },
+        { "id": "c", "text": "Canh giữa hình ảnh theo chiều ngang" },
+        { "id": "d", "text": "Đặt kích thước tối đa cho hình ảnh" }
+      ],
+      "correctOptionId": "b",
+      "explanation": "`alt` mô tả nội dung ảnh cho người dùng sử dụng trình đọc màn hình (accessibility), SEO và hiển thị khi ảnh không tải được."
+    }
+  ]
+}

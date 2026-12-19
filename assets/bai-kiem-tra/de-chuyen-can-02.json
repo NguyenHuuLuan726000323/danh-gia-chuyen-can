@@ -1,0 +1,135 @@
+{
+  "id": "chuyen-can-js-dom-02",
+  "title": "Kiểm tra chuyên cần 02: JavaScript, DOM & Bất đồng bộ",
+  "subject": "Lập trình Web",
+  "description": "Đánh giá kiến thức thao tác DOM, sự kiện, mảng và bất đồng bộ với Fetch API trong JavaScript. Thang điểm 10.",
+  "durationMinutes": 8,
+  "passingScore": 5,
+  "settings": {
+    "allowShuffleQuestions": true,
+    "allowShuffleOptions": true,
+    "warningThresholdSeconds": 60
+  },
+  "questions": [
+    {
+      "id": "js1",
+      "type": "single",
+      "content": "Phương thức nào của mảng trả về một mảng mới chứa các phần tử thỏa mãn điều kiện kiểm tra?",
+      "image": null,
+      "points": 1,
+      "options": [
+        { "id": "a", "text": "Array.prototype.map()" },
+        { "id": "b", "text": "Array.prototype.filter()" },
+        { "id": "c", "text": "Array.prototype.forEach()" },
+        { "id": "d", "text": "Array.prototype.findIndex()" }
+      ],
+      "correctOptionId": "b",
+      "explanation": "`filter()` lọc và trả về mảng mới gồm các phần tử mà callback trả về giá trị truthy."
+    },
+    {
+      "id": "js2",
+      "type": "single",
+      "content": "Trong trình lắng nghe sự kiện `form.addEventListener('submit', (e) => ...)`, lệnh nào ngăn trình duyệt tải lại trang mặc định?",
+      "image": null,
+      "points": 1,
+      "options": [
+        { "id": "a", "text": "e.stopPropagation()" },
+        { "id": "b", "text": "e.preventDefault()" },
+        { "id": "c", "text": "return null" },
+        { "id": "d", "text": "form.reset()" }
+      ],
+      "correctOptionId": "b",
+      "explanation": "`e.preventDefault()` hủy hành vi mặc định của sự kiện (ở đây là submit làm reload trang)."
+    },
+    {
+      "id": "js3",
+      "type": "single",
+      "content": "Hàm `fetch(url)` trong JavaScript trả về giá trị thuộc kiểu gì?",
+      "image": null,
+      "points": 1,
+      "options": [
+        { "id": "a", "text": "Chuỗi JSON trực tiếp" },
+        { "id": "b", "text": "Đối tượng XMLHttpRequest" },
+        { "id": "c", "text": "Một Promise phân giải thành đối tượng Response" },
+        { "id": "d", "text": "Một mảng các byte dữ liệu" }
+      ],
+      "correctOptionId": "c",
+      "explanation": "`fetch()` hoạt động bất đồng bộ và trả về một `Promise<Response>`."
+    },
+    {
+      "id": "js4",
+      "type": "single",
+      "content": "Với `fetch()`, thuộc tính nào trên đối tượng `response` kiểm tra xem HTTP status có nằm trong khoảng 200-299 hay không?",
+      "image": null,
+      "points": 1,
+      "options": [
+        { "id": "a", "text": "response.success" },
+        { "id": "b", "text": "response.ok" },
+        { "id": "c", "text": "response.valid" },
+        { "id": "d", "text": "response.ready" }
+      ],
+      "correctOptionId": "b",
+      "explanation": "`fetch()` không tự reject với lỗi HTTP 404/500, nên cần kiểm tra `if (!response.ok)` trước khi đọc dữ liệu."
+    },
+    {
+      "id": "js5",
+      "type": "single",
+      "content": "Kỹ thuật gắn một event listener lên phần tử cha để xử lý sự kiện cho nhiều phần tử con gọi là gì?",
+      "image": null,
+      "points": 1,
+      "options": [
+        { "id": "a", "text": "Event Delegation (Ủy quyền sự kiện)" },
+        { "id": "b", "text": "Event Throttling" },
+        { "id": "c", "text": "Hoisting" },
+        { "id": "d", "text": "Currying" }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Event Delegation tận dụng cơ chế nổi bọt (bubbling) để quản lý sự kiện hiệu quả trên phần tử cha."
+    },
+    {
+      "id": "js6",
+      "type": "single",
+      "content": "Thuộc tính nào trên phần tử DOM cho phép thêm, xóa hoặc bật/tắt class CSS một cách an toàn?",
+      "image": null,
+      "points": 1,
+      "options": [
+        { "id": "a", "text": "element.className.push()" },
+        { "id": "b", "text": "element.classList" },
+        { "id": "c", "text": "element.styleSheet" },
+        { "id": "d", "text": "element.attributes.css" }
+      ],
+      "correctOptionId": "b",
+      "explanation": "`element.classList` cung cấp các phương thức `.add()`, `.remove()`, `.toggle()` và `.contains()`."
+    },
+    {
+      "id": "js7",
+      "type": "single",
+      "content": "Tại sao `textContent` thường được ưu tiên hơn `innerHTML` khi hiển thị dữ liệu do người dùng nhập?",
+      "image": null,
+      "points": 1,
+      "options": [
+        { "id": "a", "text": "Vì `textContent` không biên dịch chuỗi thành HTML, giúp phòng tránh tấn công XSS" },
+        { "id": "b", "text": "Vì `innerHTML` không hoạt động trong thẻ `<div>`" },
+        { "id": "c", "text": "Vì `textContent` tự động dịch ngôn ngữ" },
+        { "id": "d", "text": "Vì `innerHTML` bị loại bỏ khỏi HTML5" }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Dùng `textContent` ngăn trình duyệt thực thi mã HTML/script độc hại (Cross-Site Scripting - XSS)."
+    },
+    {
+      "id": "js8",
+      "type": "single",
+      "content": "Khi dùng `setInterval` để tạo đồng hồ đếm ngược, cách nào giúp tránh sai lệch thời gian khi tab trình duyệt bị ngủ hoặc trễ?",
+      "image": null,
+      "points": 1,
+      "options": [
+        { "id": "a", "text": "Giảm biến đếm đi 1 sau mỗi lần lặp mà không kiểm tra đồng hồ hệ thống" },
+        { "id": "b", "text": "Tính thời gian còn lại dựa trên hiệu số giữa mốc kết thúc (`Date.now()`) và thời gian hiện tại" },
+        { "id": "c", "text": "Gọi `alert()` mỗi 10 giây" },
+        { "id": "d", "text": "Dùng vòng lặp `while` chặn luồng chính" }
+      ],
+      "correctOptionId": "b",
+      "explanation": "So sánh `deadline - Date.now()` đảm bảo thời gian đếm ngược chính xác tuyệt đối kể cả khi tab bị throttle hoặc tải lại trang."
+    }
+  ]
+}

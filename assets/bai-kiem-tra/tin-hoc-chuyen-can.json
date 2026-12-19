@@ -1,0 +1,165 @@
+{
+  "id": "tin-hoc-chuyen-can",
+  "title": "Bài kiểm tra trắc nghiệm Tin học",
+  "subject": "Tin học",
+  "description": "Bài kiểm tra gồm 10 câu hỏi trắc nghiệm về vai trò của máy tính, thông tin trên web, tổ chức cây thư mục và soạn thảo văn bản Word. Thang điểm 10.",
+  "durationMinutes": 10,
+  "passingScore": 5,
+  "settings": {
+    "allowShuffleQuestions": true,
+    "allowShuffleOptions": true,
+    "warningThresholdSeconds": 60
+  },
+  "questions": [
+    {
+      "id": "th1",
+      "type": "single",
+      "content": "Công việc nào sau đây máy tính có thể hỗ trợ con người thực hiện nhanh chóng và hiệu quả?",
+      "image": null,
+      "points": 1,
+      "options": [
+        { "id": "a", "text": "Tạo văn bản, tính toán, xem phim." },
+        { "id": "b", "text": "Tự nấu cơm và quét nhà." },
+        { "id": "c", "text": "Thay thế hoàn toàn việc tập thể dục." },
+        { "id": "d", "text": "Tự động trồng cây ngoài vườn." }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Máy tính hỗ trợ xử lý thông tin như soạn thảo văn bản, tính toán và giải trí (xem phim, nghe nhạc); không tự làm các việc chân tay ngoài đời thực."
+    },
+    {
+      "id": "th2",
+      "type": "single",
+      "content": "Trong học tập, máy tính giúp em thực hiện công việc nào sau đây hiệu quả hơn?",
+      "image": null,
+      "points": 1,
+      "options": [
+        { "id": "a", "text": "Tìm tài liệu, học ngoại ngữ, soạn văn bản." },
+        { "id": "b", "text": "Tự động làm thay mọi bài tập về nhà." },
+        { "id": "c", "text": "Thay thế hoàn toàn thầy cô giáo." },
+        { "id": "d", "text": "Tự đi mua đồ dùng học tập." }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Máy tính là công cụ hỗ trợ tìm kiếm tài liệu, luyện học ngoại ngữ và soạn thảo văn bản học tập nhanh chóng, hiệu quả."
+    },
+    {
+      "id": "th3",
+      "type": "single",
+      "content": "Thông tin trên một trang web (website) thường có đặc điểm gì?",
+      "image": null,
+      "points": 1,
+      "options": [
+        { "id": "a", "text": "Chỉ có toàn chữ viết, không có hình ảnh." },
+        { "id": "b", "text": "Kết hợp văn bản, hình ảnh, âm thanh, video." },
+        { "id": "c", "text": "Không bao giờ thay đổi hay cập nhật." },
+        { "id": "d", "text": "Chỉ đọc được khi không kết nối mạng." }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Trang web thường trình bày thông tin đa phương tiện gồm văn bản, hình ảnh, âm thanh, video và có thể cập nhật thường xuyên."
+    },
+    {
+      "id": "th4",
+      "type": "single",
+      "content": "Để tìm nhanh bài viết theo chủ đề ngay trên một trang web có nhiều tin tức, em sử dụng công cụ nào?",
+      "image": null,
+      "points": 1,
+      "options": [
+        { "id": "a", "text": "Nút đóng cửa sổ trình duyệt." },
+        { "id": "b", "text": "Ô tìm kiếm (biểu tượng kính lúp)." },
+        { "id": "c", "text": "Nút tải lại trang." },
+        { "id": "d", "text": "Thanh cuộn ngang." }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Ô tìm kiếm (thường có biểu tượng kính lúp) giúp nhập từ khóa để tìm nhanh bài viết theo chủ đề trên trang web."
+    },
+    {
+      "id": "th5",
+      "type": "single",
+      "content": "Trước khi mua một quyển sách tham khảo, em tìm hiểu thông tin về tên sách, tác giả, nội dung và giá bán. Điều đó cho thấy thông tin có vai trò gì?",
+      "image": null,
+      "points": 1,
+      "options": [
+        { "id": "a", "text": "Giúp giải quyết vấn đề, ra quyết định đúng." },
+        { "id": "b", "text": "Chỉ để trang trí cho đẹp." },
+        { "id": "c", "text": "Không ảnh hưởng gì đến quyết định." },
+        { "id": "d", "text": "Làm việc mua sách mất thời gian hơn." }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Nắm được thông tin đầy đủ giúp con người hiểu rõ vấn đề và đưa ra quyết định lựa chọn chính xác, phù hợp."
+    },
+    {
+      "id": "th6",
+      "type": "single",
+      "content": "Bạn An muốn sắp xếp các tệp bài tập Tin học, Toán, Tiếng Việt lớp 5 vào máy tính. Cách tổ chức cây thư mục nào sau đây là hợp lí nhất?",
+      "image": null,
+      "points": 1,
+      "options": [
+        { "id": "a", "text": "Lưu tất cả vào chung một thư mục." },
+        { "id": "b", "text": "Tạo thư mục Lop 5, bên trong có các thư mục con Tin hoc, Toan, Tieng Viet." },
+        { "id": "c", "text": "Tạo 100 thư mục không đặt tên rõ ràng." },
+        { "id": "d", "text": "Đổi tên tệp thành số thứ tự rồi để chung." }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Chia thư mục cha Lop 5 và các thư mục con theo từng môn học giúp phân loại rõ ràng, dễ quản lí và tìm kiếm."
+    },
+    {
+      "id": "th7",
+      "type": "single",
+      "content": "Lợi ích của việc tổ chức cây thư mục khoa học, hợp lí trên máy tính là gì?",
+      "image": null,
+      "points": 1,
+      "options": [
+        { "id": "a", "text": "Giúp tìm kiếm, quản lí tệp nhanh chóng." },
+        { "id": "b", "text": "Làm tăng dung lượng bộ nhớ máy tính." },
+        { "id": "c", "text": "Giúp máy tính không bao giờ mất điện." },
+        { "id": "d", "text": "Tự động sửa lỗi chính tả cho các tệp." }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Cây thư mục khoa học giúp người dùng dễ dàng lưu trữ ngăn nắp và tìm lại tệp tin nhanh chóng khi cần."
+    },
+    {
+      "id": "th8",
+      "type": "single",
+      "content": "Để chèn một hình ảnh từ máy tính vào văn bản trong phần mềm soạn thảo Word, em thực hiện thao tác nào?",
+      "image": null,
+      "points": 1,
+      "options": [
+        { "id": "a", "text": "Home -> Font." },
+        { "id": "b", "text": "Insert -> Pictures." },
+        { "id": "c", "text": "View -> Zoom." },
+        { "id": "d", "text": "File -> Print." }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Trong Microsoft Word, thẻ Insert chứa nhóm lệnh Pictures dùng để chèn hình ảnh vào tài liệu."
+    },
+    {
+      "id": "th9",
+      "type": "single",
+      "content": "Trong Word, để thay đổi kích thước hình ảnh mà không làm méo hình, em kéo thả ở vị trí nào trên khung ảnh?",
+      "image": null,
+      "points": 1,
+      "options": [
+        { "id": "a", "text": "Kéo các nút tròn ở 4 góc ảnh." },
+        { "id": "b", "text": "Kéo nút ở cạnh trên của ảnh." },
+        { "id": "c", "text": "Kéo nút ở cạnh trái của ảnh." },
+        { "id": "d", "text": "Nháy nút phải rồi chọn Delete." }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Kéo các nút tròn ở 4 góc ảnh giúp phóng to hoặc thu nhỏ đồng thời cả chiều rộng và chiều cao theo đúng tỉ lệ gốc, tránh bị méo hình."
+    },
+    {
+      "id": "th10",
+      "type": "single",
+      "content": "Trong Word, công cụ Highlight (Text Highlight Color) dùng để làm gì?",
+      "image": null,
+      "points": 1,
+      "options": [
+        { "id": "a", "text": "Thay đổi phông chữ." },
+        { "id": "b", "text": "Căn giữa đoạn văn bản." },
+        { "id": "c", "text": "Tô màu nền nổi bật cho chữ." },
+        { "id": "d", "text": "Chèn bảng vào văn bản." }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Text Highlight Color dùng để tô màu nền đánh dấu phần chữ quan trọng tương tự như dùng bút dạ quang."
+    }
+  ]
+}
